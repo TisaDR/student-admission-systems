@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.ComboBox?>
+
+
+<?import java.lang.String?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.UniversalLoginController">
+    <center>
+        <HBox spacing="0">
+
+            <!-- Logo Section -->
+            <VBox alignment="CENTER" prefWidth="300" style="-fx-background-color: #001F3F;">
+                <ImageView fx:id="logoImage" fitWidth="200" fitHeight="200" preserveRatio="true">
+                    <image>
+                        <Image url="/images/logo.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Welcome to the Portal" textFill="WHITE">
+                    <font>
+                        <Font size="18"/>
+                    </font>
+                </Label>
+            </VBox>
+
+            <!-- Login Form Section -->
+            <VBox alignment="CENTER" spacing="20" padding="40" style="-fx-background-color: #001F3F;" HBox.hgrow="ALWAYS">
+
+                <!-- Title -->
+                <Label text="User Login" textFill="WHITE">
+                    <font>
+                        <Font size="30"/>
+                    </font>
+                </Label>
+
+                <ComboBox fx:id="roleComboBox" promptText="Select Role" prefWidth="250"
+                          style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: orange; -fx-text-fill: white;">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Admin"/>
+                            <String fx:value="Applicant"/>
+                            <String fx:value="Registrar"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+
+                <!-- Username -->
+                <VBox spacing="5">
+                    <Label text="Username" textFill="WHITE"/>
+                    <TextField fx:id="usernameField" promptText="Enter username"
+                               style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: orange; -fx-text-fill: white;"/>
+                </VBox>
+
+                <!-- Password -->
+                <VBox spacing="5">
+                    <Label text="Password" textFill="WHITE"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter password"
+                                   style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: orange; -fx-text-fill: white;"/>
+                </VBox>
+
+                <!-- Login Button -->
+                <Button fx:id="loginButton" text="Login" style="-fx-background-color: orange; -fx-text-fill: white; -fx-font-weight: bold;" maxWidth="200"/>
+
+                <!-- Registration Link -->
+                <Hyperlink fx:id="registerLink" text="Register as Applicant" style="-fx-text-fill: orange;"/>
+
+                <!-- Status Label -->
+                <Label fx:id="statusLabel" textFill="orange"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
