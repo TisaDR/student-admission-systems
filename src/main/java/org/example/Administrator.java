@@ -16,14 +16,12 @@ public class Administrator {
     @Column(nullable = false, unique = true)
     private String username;
 
-    public String getPassword() {
-        return password;
-    }
+    @Column(nullable = false)
+    private String password;
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
+    private String email;
 
+    // Getters and Setters
     public int getAdmin_id() {
         return admin_id;
     }
@@ -48,6 +46,14 @@ public class Administrator {
         this.username = username;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
     public String getEmail() {
         return email;
     }
@@ -55,11 +61,4 @@ public class Administrator {
     public void setEmail(String email) {
         this.email = email;
     }
-
-    @Column(nullable = false)
-    private String password;
-
-    private String email;
-
-    // Getters and Setters
 }

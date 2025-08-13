@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.ApplicantRegistrationController">
+
+    <center>
+        <VBox alignment="CENTER" spacing="15" style="-fx-background-color: #001F3F;">
+            <padding><Insets top="30" right="50" bottom="30" left="50"/></padding>
+
+            <Label text="Register as Applicant" textFill="WHITE">
+                <font><Font size="24"/></font>
+            </Label>
+
+            <TextField fx:id="fullNameField" promptText="Full Name"/>
+            <TextField fx:id="usernameField" promptText="Username"/>
+            <TextField fx:id="emailField" promptText="Email"/>
+            <PasswordField fx:id="passwordField" promptText="Password"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Confirm Password"/>
+
+            <Button fx:id="registerButton" text="Register"
+                    style="-fx-background-color: orange; -fx-text-fill: white;"/>
+            <Label fx:id="statusLabel" textFill="orange"/>
+        </VBox>
+    </center>
+</BorderPane>

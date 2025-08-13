@@ -8,10 +8,8 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 <?import javafx.collections.FXCollections?>
-<?import javafx.scene.control.ComboBox?>
-
-
 <?import java.lang.String?>
+
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.UniversalLoginController">
     <center>
         <HBox spacing="0">
@@ -31,7 +29,10 @@
             </VBox>
 
             <!-- Login Form Section -->
-            <VBox alignment="CENTER" spacing="20" padding="40" style="-fx-background-color: #001F3F;" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER" spacing="20" style="-fx-background-color: #001F3F;" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="40" right="40" bottom="40" left="40"/>
+                </padding>
 
                 <!-- Title -->
                 <Label text="User Login" textFill="WHITE">
@@ -40,17 +41,17 @@
                     </font>
                 </Label>
 
+                <!-- Corrected Role ComboBox -->
                 <ComboBox fx:id="roleComboBox" promptText="Select Role" prefWidth="250"
                           style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: orange; -fx-text-fill: white;">
                     <items>
                         <FXCollections fx:factory="observableArrayList">
-                            <String fx:value="Admin"/>
+                            <String fx:value="Administrator"/>
                             <String fx:value="Applicant"/>
                             <String fx:value="Registrar"/>
                         </FXCollections>
                     </items>
                 </ComboBox>
-
 
                 <!-- Username -->
                 <VBox spacing="5">
@@ -67,7 +68,9 @@
                 </VBox>
 
                 <!-- Login Button -->
-                <Button fx:id="loginButton" text="Login" style="-fx-background-color: orange; -fx-text-fill: white; -fx-font-weight: bold;" maxWidth="200"/>
+                <Button fx:id="loginButton" text="Login"
+                        style="-fx-background-color: orange; -fx-text-fill: white; -fx-font-weight: bold;"
+                        maxWidth="200"/>
 
                 <!-- Registration Link -->
                 <Hyperlink fx:id="registerLink" text="Register as Applicant" style="-fx-text-fill: orange;"/>
