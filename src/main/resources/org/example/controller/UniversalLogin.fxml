@@ -20,7 +20,8 @@
             <VBox alignment="CENTER" prefWidth="300" style="-fx-background-color: #001F3F;">
                 <ImageView fx:id="logoImage" fitWidth="200" fitHeight="200" preserveRatio="true">
                     <image>
-                        <Image url="/images/logo.png"/>
+                        <!-- Load the logo from the images directory relative to this FXML file -->
+                        <Image url="@../images/logo.png"/>
                     </image>
                 </ImageView>
                 <Label text="Welcome to the Portal" textFill="WHITE">
